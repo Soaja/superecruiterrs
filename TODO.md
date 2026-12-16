@@ -12,7 +12,6 @@ update both. Keys are written as `Namespace.key.path`.
 |---|---|
 | Production domain (canonical URLs, sitemap, robots, OG image URLs) | `NEXT_PUBLIC_SITE_URL` env var — default in `lib/site.ts` → `SITE_URL` (`https://superecruiter.rs`) |
 | Resend API key + verified sending domain | `.env.local` / hosting env: `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` (must be on a domain verified in Resend), `CONTACT_TO_EMAIL` — template in `.env.example` |
-| Employment-agency licence number | `Footer.license` |
 | Privacy policy text (+ cookies section, anchor `#kolacici`) | `app/[locale]/politika-privatnosti/page.tsx` → replace `<LegalPlaceholder>` (`components/layout/LegalPlaceholder.tsx`). Page is `noindex` until then. |
 | Terms of use text | `app/[locale]/uslovi-koriscenja/page.tsx` → replace `<LegalPlaceholder>`. Page is `noindex` until then. |
 

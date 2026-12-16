@@ -193,10 +193,8 @@ export function Footer() {
         <div className="mt-8 flex flex-col gap-5 border-t border-white/10 py-7 text-[0.8125rem] text-muted-dark lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-x-4 gap-y-1.5">
             <span>{t("copyright", { year: new Date().getFullYear() })}</span>
-            {/* TODO: licence number */}
             <span>{t("pib")}</span>
             <span>{t("mb")}</span>
-            <span>{t("license")}</span>
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             {/* prefetch off: next-intl "as-needed" + Next 16 segment prefetch
