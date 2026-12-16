@@ -200,7 +200,6 @@ export function Hero() {
             </ul>
             <p className="text-sm text-muted">
               {t.rich("socialProof.text", {
-                // TODO: replace "XX" in messages (Hero.socialProof.count) with the real number.
                 count: t("socialProof.count"),
                 b: (chunks) => <strong className="font-semibold text-ink">{chunks}</strong>,
               })}

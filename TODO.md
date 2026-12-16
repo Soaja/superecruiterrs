@@ -31,7 +31,6 @@ update both. Keys are written as `Namespace.key.path`.
 
 | What | Where |
 |---|---|
-| "XX+ poslodavaca u Srbiji nam veruje" — real number | `Hero.socialProof.count` |
 | Social-proof avatars (monograms "HM", "LG", "GR") → real client logos/photos | `components/sections/hero/Hero.tsx` → `PROOF_AVATARS` |
 | Main hero photo (Unsplash) | `components/sections/hero/HeroStage.tsx` → `PHOTO_MAIN` |
 | Candidate avatar photo (Unsplash) | `components/sections/hero/HeroStage.tsx` → `PHOTO_AVATAR` |
@@ -59,7 +58,6 @@ update both. Keys are written as `Namespace.key.path`.
 
 | What | Where |
 |---|---|
-| "XX+ poslodavaca u Srbiji" | `Network.stats.employers.value` |
 | Languages per country (placeholder) | `Network.countries.<country>.languages` |
 | Typical profiles per country (shared with the hero marquee) | `Hero.partners.countries.<country>.profiles` |
 | Stat-tile avatar monograms → real photos | `components/sections/network/Network.tsx` → `MINI_AVATARS` |

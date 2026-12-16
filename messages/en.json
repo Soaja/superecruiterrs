@@ -73,7 +73,7 @@
     "ctaPrimary": "Request workers",
     "ctaSecondary": "See how we work",
     "socialProof": {
-      "count": "XX",
+      "count": "150",
       "text": "<b>{count}+</b> employers in Serbia trust us"
     },
     "stage": {
@@ -487,7 +487,7 @@
         "label": "workers placed"
       },
       "employers": {
-        "value": "XX+",
+        "value": "150+",
         "label": "employers in Serbia"
       },
       "retention": {

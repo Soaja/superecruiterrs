@@ -73,7 +73,7 @@
     "ctaPrimary": "Zatražite radnike",
     "ctaSecondary": "Pogledajte kako radimo",
     "socialProof": {
-      "count": "XX",
+      "count": "150",
       "text": "<b>{count}+</b> poslodavaca u Srbiji nam veruje"
     },
     "stage": {
@@ -487,7 +487,7 @@
         "label": "dovedenih radnika"
       },
       "employers": {
-        "value": "XX+",
+        "value": "150+",
         "label": "poslodavaca u Srbiji"
       },
       "retention": {
