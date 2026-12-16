@@ -5,7 +5,16 @@ import { useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
 import { Flag } from "@/components/ui/Flag";
 import { glass } from "@/components/ui/glass";
-import { gsap, useGSAP, EASE, MOTION_QUERIES, ScrollTrigger, loadMotionPath, prefersReducedMotion } from "@/lib/animations";
+import {
+  gsap,
+  useGSAP,
+  EASE,
+  MOTION_QUERIES,
+  ScrollTrigger,
+  loadMotionPath,
+  onFirstEnter,
+  prefersReducedMotion,
+} from "@/lib/animations";
 import { cn } from "@/lib/cn";
 import { MAP_CITIES, MAP_DOTS_SRC, MAP_VIEWBOX } from "@/lib/map-data";
 import { CONTACT_ANCHOR } from "@/lib/nav";
@@ -122,29 +131,34 @@ export function NetworkMap() {
         let alive = true;
         void loadMotionPath(); // prefetch while the arcs draw
 
-        gsap
-          .timeline({ scrollTrigger: { trigger: el, start: "top 75%", once: true } })
-          .fromTo(arcs, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, stagger: 0.14, ease: "power2.inOut" })
-          .fromTo("[data-city]", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.5, stagger: 0.08, ease: "back.out(2.5)" }, 0)
-          .add(() => {
-            void loadMotionPath().then(() => {
-              if (!alive) return;
-              travellers.forEach((g, i) => {
-                const path = arcs[i];
-                const motion = { path, align: path, alignOrigin: [0.5, 0.5] as [number, number] };
-                const loop = gsap
-                  .timeline({ repeat: -1, repeatDelay: 1.4 + (i % 3) * 0.5, delay: i * 0.65 })
-                  .fromTo(
-                    g,
-                    { motionPath: { ...motion, start: 0, end: 0 } },
-                    { motionPath: { ...motion, start: 0, end: 1 }, duration: 3.2 + (i % 2) * 0.6, ease: "power1.inOut" },
-                  )
-                  .fromTo(g, { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0)
-                  .to(g, { opacity: 0, duration: 0.4 }, ">-0.4");
-                loops.push(loop);
+        // Built on enter (see onFirstEnter): until then CSS keeps the arcs
+        // undrawn ([data-arc]) and the cities hidden ([data-reveal]).
+        const cities = gsap.utils.toArray<SVGGElement>("[data-city]", el);
+        onFirstEnter(el, () => {
+          gsap
+            .timeline()
+            .fromTo(arcs, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, stagger: 0.14, ease: "power2.inOut" })
+            .fromTo(cities, { scale: 0, opacity: 1, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.5, stagger: 0.08, ease: "back.out(2.5)" }, 0)
+            .add(() => {
+              void loadMotionPath().then(() => {
+                if (!alive) return;
+                travellers.forEach((g, i) => {
+                  const path = arcs[i];
+                  const motion = { path, align: path, alignOrigin: [0.5, 0.5] as [number, number] };
+                  const loop = gsap
+                    .timeline({ repeat: -1, repeatDelay: 1.4 + (i % 3) * 0.5, delay: i * 0.65 })
+                    .fromTo(
+                      g,
+                      { motionPath: { ...motion, start: 0, end: 0 } },
+                      { motionPath: { ...motion, start: 0, end: 1 }, duration: 3.2 + (i % 2) * 0.6, ease: "power1.inOut" },
+                    )
+                    .fromTo(g, { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0)
+                    .to(g, { opacity: 0, duration: 0.4 }, ">-0.4");
+                  loops.push(loop);
+                });
               });
             });
-          });
+        }, "top 75%");
 
         const schedule = () => {
           cycle.current?.kill();
@@ -234,7 +248,7 @@ export function NetworkMap() {
               const { x, y } = MAP_CITIES[c.city];
               const on = i === selected;
               return (
-                <g key={c.code} data-city className="cursor-pointer" onClick={() => choose(i)}>
+                <g key={c.code} data-city data-reveal className="cursor-pointer" onClick={() => choose(i)}>
                   <circle cx={x} cy={y} r={2.4} fill="transparent" />
                   <circle className="city-pulse" cx={x} cy={y} r={0.7} fill="var(--brand)" />
                   {on && <circle cx={x} cy={y} r={1.5} fill="none" stroke="var(--brand)" strokeWidth={0.25} />}
@@ -243,7 +257,7 @@ export function NetworkMap() {
               );
             })}
 
-            <g data-city>
+            <g data-city data-reveal>
               <circle className="city-pulse" cx={HQ.x} cy={HQ.y} r={1.3} fill="var(--brand)" />
               <circle cx={HQ.x} cy={HQ.y} r={2} fill="var(--brand)" fillOpacity={0.15} />
               <circle cx={HQ.x} cy={HQ.y} r={1.15} fill="var(--ink)" stroke="#fff" strokeWidth={0.35} />

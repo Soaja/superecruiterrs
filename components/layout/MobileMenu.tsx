@@ -28,9 +28,13 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   const onAnchorClick = useAnchorScroll(onClose);
 
-  useGSAP(
-    () => {
-      tlRef.current = gsap
+  // Built on first open, not on page load: the menu starts hidden by its
+  // classes, and building the timeline renders every "from" state (style
+  // reads and writes on all links) for a menu that may never be opened.
+  const { contextSafe } = useGSAP({ scope: rootRef });
+  const getTimeline = contextSafe(
+    () =>
+      (tlRef.current ??= gsap
         .timeline({ paused: true })
         .fromTo(rootRef.current, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: "power2.out" })
         .fromTo(
@@ -44,15 +48,14 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
           { autoAlpha: 0, y: 16 },
           { autoAlpha: 1, y: 0, duration: 0.5, ease: EASE.out },
           0.35,
-        );
-    },
-    { scope: rootRef },
+        )),
   );
 
   // Play / reverse, lock scroll, make the page behind inert.
   useEffect(() => {
-    const tl = tlRef.current;
-    if (!tl) return;
+    // Nothing to animate until the menu has been opened once.
+    if (!open && !tlRef.current) return;
+    const tl = getTimeline();
 
     if (prefersReducedMotion()) {
       tl.progress(open ? 1 : 0).pause();
@@ -67,7 +70,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
     });
     if (open) lenis?.stop();
     else lenis?.start();
-  }, [open, lenis]);
+  }, [open, lenis, getTimeline]);
 
   // Escape closes; desktop breakpoint closes.
   useEffect(() => {

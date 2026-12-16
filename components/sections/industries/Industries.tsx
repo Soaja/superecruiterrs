@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
@@ -91,6 +91,7 @@ export function Industries() {
   const t = useTranslations("Industries");
   const root = useRef<HTMLElement>(null);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
+  const carousel = useRef<HTMLDivElement>(null);
   const onAnchorClick = useAnchorScroll();
 
   const [active, setActive] = useState(DEFAULT_INDUSTRY);
@@ -128,13 +129,15 @@ export function Industries() {
       const el = root.current!;
       const mm = gsap.matchMedia();
 
-      mm.add(MOTION_QUERIES.motion, () => {
-        revealHeading(el);
-        revealOnScroll("[data-ind-panel]", el.querySelector("[data-ind-row]")!, { stagger: STAGGER.lines, duration: 1 }, 60);
+      mm.add(MOTION_QUERIES.motion, () => revealHeading(el));
+      // Panels (desktop) and carousel (phones) are each display:none in the
+      // other layout: reveal only the one that is on screen.
+      mm.add(`${MOTION_QUERIES.motion} and (max-width: 1023px)`, () => {
         revealOnScroll("[data-ind-slide]", el.querySelector("[data-ind-carousel]")!, { stagger: STAGGER.lines, duration: 1 }, 60);
       });
 
       mm.add(`${MOTION_QUERIES.motion} and ${DESKTOP}`, () => {
+        revealOnScroll("[data-ind-panel]", el.querySelector("[data-ind-row]")!, { stagger: STAGGER.lines, duration: 1 }, 60);
         const schedule = () => {
           rotateCall.current?.kill();
           if (interacted.current) return;
@@ -164,6 +167,10 @@ export function Industries() {
   // ---------- Morph panels when the active industry changes (desktop) ----------
   useGSAP(
     () => {
+      // The panels only exist visually on desktop; on phones they are
+      // display:none, so skip the (style-reading) setup entirely. Their SSR
+      // classes already match the default industry, which phones never change.
+      if (!window.matchMedia(DESKTOP).matches) return;
       const panels = gsap.utils.toArray<HTMLElement>("[data-ind-panel]");
       if (!panels.length) return;
       const from = prevActive.current;
@@ -348,6 +355,7 @@ export function Industries() {
 
       {/* ---------- Mobile / tablet: snap carousel with peek ---------- */}
       <div
+        ref={carousel}
         data-ind-carousel
         role="list"
         aria-label={t("listLabel")}
@@ -387,6 +395,71 @@ export function Industries() {
         {/* trailing spacer so the last card can snap with a gutter */}
         <div aria-hidden className="w-1 shrink-0" />
       </div>
+      <CarouselDots carouselRef={carousel} labels={INDUSTRIES.map((ind, i) => `${num(i)} ${t(`items.${ind.key}.title`)}`)} />
     </section>
+  );
+}
+
+/**
+ * Position indicator under the phone carousel ("which of the five am I on"),
+ * doubling as buttons that snap to a card.
+ */
+function CarouselDots({ carouselRef, labels }: { carouselRef: React.RefObject<HTMLDivElement | null>; labels: string[] }) {
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    const el = carouselRef.current;
+    if (!el) return;
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const slides = el.querySelectorAll<HTMLElement>("[data-ind-slide]");
+        const snapAt = el.scrollLeft + parseFloat(getComputedStyle(el).scrollPaddingLeft || "0");
+        let best = 0;
+        let bestDist = Infinity;
+        slides.forEach((s, i) => {
+          const d = Math.abs(s.offsetLeft - el.offsetLeft - snapAt);
+          if (d < bestDist) [best, bestDist] = [i, d];
+        });
+        setCurrent(best);
+      });
+    };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      el.removeEventListener("scroll", onScroll);
+    };
+  }, [carouselRef]);
+
+  const go = (i: number) => {
+    const el = carouselRef.current;
+    const slide = el?.querySelectorAll<HTMLElement>("[data-ind-slide]")[i];
+    if (!el || !slide) return;
+    const pad = parseFloat(getComputedStyle(el).scrollPaddingLeft || "0");
+    el.scrollTo({ left: slide.offsetLeft - el.offsetLeft - pad, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  };
+
+  return (
+    <div className="mt-2 flex justify-center gap-1 lg:hidden">
+      {labels.map((label, i) => (
+        <button
+          key={label}
+          type="button"
+          aria-label={label}
+          aria-current={i === current ? "true" : undefined}
+          onClick={() => go(i)}
+          className="grid size-8 place-items-center rounded-full"
+        >
+          <span
+            aria-hidden
+            className={cn(
+              "block h-2 rounded-full transition-all duration-300",
+              i === current ? "w-6 bg-brand" : "w-2 bg-ink/20",
+            )}
+          />
+        </button>
+      ))}
+    </div>
   );
 }

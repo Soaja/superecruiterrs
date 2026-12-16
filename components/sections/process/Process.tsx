@@ -7,12 +7,22 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { glassDark } from "@/components/ui/glass";
-import { gsap, useGSAP, EASE, MOTION_QUERIES, ScrollTrigger, loadMotionPath, revealHeading } from "@/lib/animations";
+import {
+  gsap,
+  useGSAP,
+  EASE,
+  MOTION_QUERIES,
+  ScrollTrigger,
+  loadMotionPath,
+  onFirstEnter,
+  revealHeading,
+} from "@/lib/animations";
 import { cn } from "@/lib/cn";
 import { CONTACT_ANCHOR } from "@/lib/nav";
 import { PHONE } from "@/lib/site";
 import { useAnchorScroll } from "@/lib/useAnchorScroll";
 import { useIsClient } from "@/lib/useIsClient";
+import { useMediaQuery } from "@/lib/useMediaQuery";
 import { SCENE_KEYS, Scene, buildSceneTimeline } from "./Scenes";
 
 const TOTAL = SCENE_KEYS.length;
@@ -44,10 +54,14 @@ export function Process() {
   const root = useRef<HTMLElement>(null);
   const onAnchorClick = useAnchorScroll();
   const [active, setActive] = useState(0);
-  // The 12 scene mocks (desktop stage + mobile list) are decorative and
-  // aria-hidden, so they render on the client only — keeps ~a third of the
-  // page's HTML off the critical path. Containers reserve their size.
+  // The scene mocks are decorative and aria-hidden, so they render on the
+  // client only (keeps ~a third of the page's HTML off the critical path;
+  // containers reserve their size), and only for the layout that is visible:
+  // the desktop stage or the mobile list, not both (6 mocks instead of 12).
   const isClient = useIsClient();
+  const desktopStage = useMediaQuery(DESKTOP_MOTION);
+  const showStage = isClient && desktopStage;
+  const showList = isClient && !desktopStage;
 
   useGSAP(
     () => {
@@ -142,15 +156,30 @@ export function Process() {
             scrollTrigger: { trigger: q("[data-proc-mlist]")[0], start: "top 70%", end: "bottom 70%", scrub: true },
           },
         );
+        // Building a scene timeline renders its "before" state, which is costly
+        // (style reads per element). Build each one only when its card gets
+        // within ~600px of the viewport, then play it on enter as before.
+        // They are built in ScrollTrigger callbacks, outside this matchMedia
+        // context, so they are killed explicitly on cleanup.
+        const built: gsap.core.Timeline[] = [];
         (q("[data-mscene]") as HTMLElement[]).forEach((card, i) => {
-          const tl = buildSceneTimeline(SCENE_KEYS[i], card.querySelector<HTMLElement>("[data-scene]")!).pause(0);
-          ScrollTrigger.create({ trigger: card, start: "top 75%", once: true, onEnter: () => void tl.play() });
+          let tl: gsap.core.Timeline | null = null;
+          const prime = () => {
+            if (!tl) {
+              tl = buildSceneTimeline(SCENE_KEYS[i], card.querySelector<HTMLElement>("[data-scene]")!).pause(0);
+              built.push(tl);
+            }
+            return tl;
+          };
+          onFirstEnter(card, prime, "top bottom+=600");
+          onFirstEnter(card, () => void prime().play(), "top 75%");
         });
+        return () => built.forEach((tl) => tl.kill());
       });
 
       return () => mm.revert();
     },
-    { scope: root, dependencies: [isClient], revertOnUpdate: true },
+    { scope: root, dependencies: [isClient, desktopStage], revertOnUpdate: true },
   );
 
   return (
@@ -248,7 +277,7 @@ export function Process() {
                     className={cn("absolute inset-0 grid place-items-center p-8 xl:p-10", i > 0 && "invisible opacity-0")}
                   >
                     <div data-scene className="grid w-full place-items-center">
-                      {isClient && <Scene name={key} />}
+                      {showStage && <Scene name={key} />}
                     </div>
                   </div>
                 ))}
@@ -292,7 +321,7 @@ export function Process() {
                 >
                   <div aria-hidden className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_0%,rgb(255_106_26/0.12),transparent_60%)]" />
                   <div data-scene className="relative grid w-full place-items-center">
-                    {isClient && <Scene name={key} />}
+                    {showList && <Scene name={key} />}
                   </div>
                 </div>
               </li>

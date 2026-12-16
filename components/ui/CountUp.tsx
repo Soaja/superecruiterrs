@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, useGSAP, MOTION_QUERIES } from "@/lib/animations";
+import { gsap, useGSAP, MOTION_QUERIES, onFirstEnter } from "@/lib/animations";
 
 /**
  * Renders a stat string and counts every number in it up from 0 when it
@@ -20,14 +20,24 @@ export function CountUp({ value, className, duration = 1.6 }: { value: string; c
         if (!nums.length) return;
         nums.forEach((el) => (el.textContent = "0"));
         const state = nums.map(() => ({ v: 0 }));
-        gsap.to(state, {
-          v: (i: number) => Number(nums[i].dataset.count),
-          duration,
-          ease: "power3.out",
-          scrollTrigger: { trigger: root.current, start: "top 95%", once: true },
-          onUpdate: () => state.forEach((s, i) => (nums[i].textContent = String(Math.round(s.v)))),
-        });
-        return () => nums.forEach((el) => (el.textContent = el.dataset.count ?? ""));
+        let tween: gsap.core.Tween | undefined;
+        // Created on enter, in the shared batch: see onFirstEnter.
+        onFirstEnter(
+          root.current!,
+          () => {
+            tween = gsap.to(state, {
+              v: (i: number) => Number(nums[i].dataset.count),
+              duration,
+              ease: "power3.out",
+              onUpdate: () => state.forEach((s, i) => (nums[i].textContent = String(Math.round(s.v)))),
+            });
+          },
+          "top 95%",
+        );
+        return () => {
+          tween?.kill();
+          nums.forEach((el) => (el.textContent = el.dataset.count ?? ""));
+        };
       });
       return () => mm.revert();
     },

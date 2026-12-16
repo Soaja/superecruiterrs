@@ -30,22 +30,29 @@ function LenisGsapBridge() {
     document.documentElement.setAttribute("data-hydrated", "");
   }, []);
 
-  // Keep trigger positions correct as late content settles: fonts, the
-  // window load event and every lazily loaded image (debounced).
+  // Keep trigger positions correct as late content settles (fonts, anything
+  // that changes the page height). ScrollTrigger already refreshes on window
+  // load and resize. A refresh re-measures every trigger, which is expensive
+  // on phones, so only refresh when the document height actually changes:
+  // images are in fixed-size boxes and loading them does not move anything.
   useEffect(() => {
     let t: ReturnType<typeof setTimeout>;
+    let lastHeight = document.documentElement.scrollHeight;
     const refresh = () => {
       clearTimeout(t);
-      t = setTimeout(() => ScrollTrigger.refresh(), 150);
+      t = setTimeout(() => ScrollTrigger.refresh(), 200);
     };
-    const onImg = (e: Event) => e.target instanceof HTMLImageElement && refresh();
     document.fonts?.ready.then(refresh);
-    window.addEventListener("load", refresh);
-    document.addEventListener("load", onImg, true); // capture: img load doesn't bubble
+    const ro = new ResizeObserver(() => {
+      const h = document.documentElement.scrollHeight;
+      if (Math.abs(h - lastHeight) < 2) return;
+      lastHeight = h;
+      refresh();
+    });
+    ro.observe(document.body);
     return () => {
       clearTimeout(t);
-      window.removeEventListener("load", refresh);
-      document.removeEventListener("load", onImg, true);
+      ro.disconnect();
     };
   }, []);
 

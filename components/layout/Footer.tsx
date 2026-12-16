@@ -7,7 +7,7 @@ import { ArrowUp, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Container } from "@/components/ui/Container";
 import { FacebookIcon, InstagramIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
-import { gsap, useGSAP, EASE, MOTION_QUERIES, prefersReducedMotion } from "@/lib/animations";
+import { gsap, useGSAP, EASE, MOTION_QUERIES, onFirstEnter, prefersReducedMotion } from "@/lib/animations";
 import { EMAIL, PHONE, SOCIAL } from "@/lib/site";
 import { INDUSTRIES } from "@/components/sections/industries/data";
 import { useAnchorScroll } from "@/lib/useAnchorScroll";
@@ -44,27 +44,18 @@ export function Footer() {
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION_QUERIES.motion, () => {
-        gsap.fromTo(
-          "[data-wm-letter]",
-          { yPercent: 105 },
-          {
-            yPercent: 0,
-            duration: 1.1,
-            ease: EASE.out,
-            stagger: 0.045,
-            scrollTrigger: { trigger: "[data-wordmark]", start: "top 92%", once: true },
+        const wordmark = root.current!.querySelector<HTMLElement>("[data-wordmark]")!;
+        const q = gsap.utils.selector(wordmark);
+        // The wordmark stays hidden ([data-reveal]) until the tweens are built
+        // on enter, so nothing is measured or set for it during page load.
+        onFirstEnter(
+          wordmark,
+          () => {
+            gsap.set(wordmark, { opacity: 1 });
+            gsap.fromTo(q("[data-wm-letter]"), { yPercent: 105 }, { yPercent: 0, duration: 1.1, ease: EASE.out, stagger: 0.045 });
+            gsap.fromTo(q("[data-wm-dot]"), { scale: 0 }, { scale: 1, duration: 0.6, ease: "back.out(3)", delay: 0.7 });
           },
-        );
-        gsap.fromTo(
-          "[data-wm-dot]",
-          { scale: 0 },
-          {
-            scale: 1,
-            duration: 0.6,
-            ease: "back.out(3)",
-            delay: 0.7,
-            scrollTrigger: { trigger: "[data-wordmark]", start: "top 92%", once: true },
-          },
+          "top 92%",
         );
       });
       return () => mm.revert();
@@ -95,8 +86,8 @@ export function Footer() {
     >
       <Container>
         {/* Top: 4 columns */}
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:gap-12">
-          <div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:gap-12">
+          <div className="col-span-2 lg:col-span-1">
             {/* TODO: swap for the SVG logo (see components/ui/Logo.tsx) */}
             <p className="inline-flex items-baseline font-display text-xl font-bold tracking-[-0.02em] text-cream">
               SUPERECRUITER
@@ -150,7 +141,7 @@ export function Footer() {
             </ul>
           </nav>
 
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <p className={heading}>{t("columns.contact")}</p>
             <ul className="space-y-3 text-[0.9375rem]">
               <li>
@@ -178,7 +169,7 @@ export function Footer() {
         </div>
 
         {/* Huge wordmark — fills the container width via container-query units */}
-        <div data-wordmark aria-hidden className="mt-20 [container-type:inline-size] lg:mt-24">
+        <div data-wordmark data-reveal aria-hidden className="mt-20 [container-type:inline-size] lg:mt-24">
           <p className="flex items-end overflow-hidden pt-[0.06em] font-display text-[12.6cqi] leading-[0.82] font-bold tracking-[-0.045em] whitespace-nowrap text-cream/[0.07] select-none">
             {WORDMARK.split("").map((ch, i) => (
               <span key={i} data-wm-letter className="inline-block">
