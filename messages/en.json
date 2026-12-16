@@ -1,15 +1,15 @@
 {
   "Metadata": {
-    "title": "Superecruiter — Foreign Workforce Recruitment Agency in Serbia",
-    "description": "We bring vetted foreign workers for hospitality, logistics, construction, agriculture and manufacturing. We handle visas and permits — in 30–60 days.",
-    "ogAlt": "Superecruiter — reliable workers from around the world",
+    "title": "Superecruiter | Foreign Workforce Recruitment Agency in Serbia",
+    "description": "We bring vetted foreign workers for hospitality, logistics, construction, agriculture and manufacturing. We handle visas and permits, with workers arriving in 30–60 days.",
+    "ogAlt": "Superecruiter: reliable workers from around the world",
     "ogHeadline": "Reliable workers from around the world.",
     "ogTagline": "Hospitality · Logistics · Construction · Agriculture · Manufacturing",
     "ogBadge": "30–60 days · 90-day guarantee"
   },
   "Common": {
     "skipToContent": "Skip to content",
-    "homeLabel": "SUPERECRUITER — home",
+    "homeLabel": "SUPERECRUITER home page",
     "city": "Belgrade, Serbia"
   },
   "Header": {
@@ -69,7 +69,7 @@
         "word": "fleet"
       }
     },
-    "subhead": "We select, vet and bring foreign workers to Serbia. Visas, work and residence permits are on us — you just welcome the team.",
+    "subhead": "We select, vet and bring foreign workers to Serbia. Visas, work and residence permits are on us. You just welcome the team.",
     "ctaPrimary": "Request workers",
     "ctaSecondary": "See how we work",
     "socialProof": {
@@ -103,7 +103,7 @@
     },
     "partners": {
       "label": "Partner agency network in 6 countries",
-      "_todo": "Worker profiles per country — verify with the client.",
+      "_todo": "Worker profiles per country: verify with the client.",
       "countries": {
         "nepal": {
           "name": "Nepal",
@@ -188,7 +188,7 @@
     "items": {
       "hospitality": {
         "title": "Hospitality & food service",
-        "description": "Kitchen, floor and rooms — staff who keep your venue's standard.",
+        "description": "Kitchen, floor and rooms: staff who keep your venue's standard.",
         "positions": [
           "Cooks",
           "Kitchen assistants",
@@ -242,7 +242,7 @@
       },
       "agriculture": {
         "title": "Agriculture",
-        "description": "Hands for fields, greenhouses and farms — in season and beyond.",
+        "description": "Hands for fields, greenhouses and farms, in season and beyond.",
         "positions": [
           "Fruit and vegetable pickers",
           "Greenhouse workers",
@@ -281,7 +281,7 @@
   "Process": {
     "eyebrow": "How we work",
     "title": "From request to first working day.",
-    "subtitle": "Six clear steps. You make the decisions — we run the whole process.",
+    "subtitle": "Six clear steps. You make the decisions, we run the whole process.",
     "stepsLabel": "Process steps",
     "stepOf": "Step {current} of {total}",
     "steps": {
@@ -427,7 +427,7 @@
   "Network": {
     "eyebrow": "Our network",
     "title": "Six countries. One partner in Serbia.",
-    "subtitle": "Vetted partner agencies across Asia, Africa and the Middle East — and a Belgrade team that sees everything through.",
+    "subtitle": "Vetted partner agencies across Asia, Africa and the Middle East, plus a Belgrade team that sees everything through.",
     "map": {
       "label": "Partner network",
       "count": "6 countries",
@@ -437,7 +437,7 @@
       "languagesLabel": "Languages:",
       "request": "Request workers {from}"
     },
-    "_todo_countries": "TODO: profiles (Hero.partners) and languages — verify with the client.",
+    "_todo_countries": "TODO: profiles (Hero.partners) and languages: verify with the client.",
     "countries": {
       "nepal": {
         "name": "Nepal",
@@ -537,7 +537,7 @@
     "prev": "Previous story",
     "next": "Next story",
     "logosLabel": "Trusted by",
-    "_todo": "TODO: all three stories, photos and logos are PLACEHOLDERS — the client will provide real ones.",
+    "_todo": "TODO: all three stories, photos and logos are PLACEHOLDERS, the client will provide real ones.",
     "items": [
       {
         "quote": "After months of searching for cooks without success, Superecruiter brought us a whole team in six weeks. We never even saw the paperwork.",
@@ -593,7 +593,7 @@
     "title": "Questions employers ask us most often.",
     "contact": {
       "title": "Didn't find your answer?",
-      "text": "Get in touch — we reply within 24h.",
+      "text": "Get in touch. We reply within 24h.",
       "primary": "Send an enquiry",
       "available": "We're available",
       "consultant": "Consultant"
@@ -622,7 +622,7 @@
       },
       {
         "q": "What language will the workers speak?",
-        "a": "English at first — it's a selection requirement — and over time they learn Serbian too."
+        "a": "English at first (it's a selection requirement), and over time they learn Serbian too."
       },
       {
         "q": "What does the employer need to provide?",
@@ -630,7 +630,7 @@
       },
       {
         "q": "Which countries do the workers come from?",
-        "a": "Nepal, Indonesia, Uzbekistan, Kenya, the UAE and India — through vetted partner agencies."
+        "a": "Nepal, Indonesia, Uzbekistan, Kenya, the UAE and India, through vetted partner agencies."
       },
       {
         "q": "How much does it cost to bring in foreign workers?",
@@ -640,7 +640,7 @@
   },
   "Contact": {
     "eyebrow": "Contact",
-    "title": "Tell us who you're looking for — we'll bring them.",
+    "title": "Tell us who you're looking for, and we'll bring them.",
     "subtitle": "Fill in the enquiry in under a minute. We reply within 24h with a plan and an offer.",
     "stepOf": "Step {current} of {total}",
     "back": "Back",
@@ -706,7 +706,7 @@
       "season": "Planning for the season"
     },
     "timelineHints": {
-      "asap": "The process takes 30–60 days from candidate selection — get in touch now so we can check feasibility.",
+      "asap": "The process takes 30–60 days from candidate selection, so get in touch now and we'll check feasibility.",
       "other": "Great, there's enough time for careful selection."
     },
     "fields": {
@@ -742,7 +742,7 @@
       "perks": {
         "reply": "Reply within 24h",
         "guarantee": "90-day replacement guarantee",
-        "free": "No obligation — the offer is free"
+        "free": "Free offer, no obligation"
       },
       "mobileLabel": "Your enquiry",
       "mobileEmpty": "Nothing selected yet",
@@ -760,25 +760,25 @@
       "again": "Send another enquiry"
     },
     "failure": {
-      "title": "Oops — the enquiry wasn't sent.",
+      "title": "Oops, the enquiry wasn't sent.",
       "text": "Something went wrong while sending. Please try again or call us directly.",
       "rate": "You've sent several enquiries in a short time. Try again in a few minutes or give us a call.",
       "retry": "Try again"
     },
     "email": {
-      "subject": "New enquiry: {company} — {industry}",
+      "subject": "New enquiry: {company} | {industry}",
       "heading": "New enquiry from the website",
       "service": "Service (from site)",
       "message": "Message",
       "locale": "Site language",
-      "replySubject": "We've received your enquiry — Superecruiter",
+      "replySubject": "We've received your enquiry | Superecruiter",
       "replyGreeting": "Dear {name},",
       "replyBody": "thank you for your enquiry. We'll get back to you within 24h with a plan and an offer.",
       "replySignature": "The Superecruiter team"
     }
   },
   "Footer": {
-    "description": "Foreign worker recruitment agency. Selection, visas and permits — all in one place.",
+    "description": "Foreign worker recruitment agency. Selection, visas and permits: all in one place.",
     "social": "Social media",
     "columns": {
       "nav": "Navigation",

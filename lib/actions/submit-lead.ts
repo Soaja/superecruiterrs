@@ -41,7 +41,7 @@ function agencyEmail(lead: Lead) {
     [c.summary.timeline, c.timelines[lead.timeline]],
     [c.fields.name, lead.name],
     [c.fields.company, lead.company],
-    [c.fields.city, lead.city || "—"],
+    [c.fields.city, lead.city || "-"],
     [c.fields.phone, lead.phone],
     [c.fields.email, lead.email],
     ...(lead.service ? ([[c.email.service, lead.service]] as [string, string][]) : []),
@@ -86,7 +86,7 @@ function autoReply(lead: Lead) {
   const html = `<!doctype html><html><body style="font-family:Arial,Helvetica,sans-serif;color:#1E1814;line-height:1.6">
     <p>${esc(fill(e.replyGreeting, { name: lead.name }))}</p>
     <p>${esc(e.replyBody)}</p>
-    <p>— ${esc(e.replySignature)}</p></body></html>`;
+    <p>${esc(e.replySignature)}</p></body></html>`;
   return { subject: e.replySubject, html };
 }
 

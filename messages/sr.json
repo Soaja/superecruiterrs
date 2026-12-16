@@ -1,15 +1,15 @@
 {
   "Metadata": {
-    "title": "Superecruiter — Agencija za zapošljavanje stranih radnika u Srbiji",
+    "title": "Superecruiter | Agencija za zapošljavanje stranih radnika u Srbiji",
     "description": "Dovodimo proverene strane radnike za hotelijerstvo, logistiku, građevinarstvo, poljoprivredu i proizvodnju. Vize i dozvole rešavamo mi, za 30–60 dana.",
-    "ogAlt": "Superecruiter — pouzdani radnici iz celog sveta",
+    "ogAlt": "Superecruiter: pouzdani radnici iz celog sveta",
     "ogHeadline": "Pouzdani radnici iz celog sveta.",
     "ogTagline": "Hotelijerstvo · Logistika · Građevinarstvo · Poljoprivreda · Proizvodnja",
     "ogBadge": "30–60 dana · Garancija 90 dana"
   },
   "Common": {
     "skipToContent": "Preskoči na sadržaj",
-    "homeLabel": "SUPERECRUITER — početna",
+    "homeLabel": "SUPERECRUITER, početna stranica",
     "city": "Beograd, Srbija"
   },
   "Header": {
@@ -69,7 +69,7 @@
         "word": "transport"
       }
     },
-    "subhead": "Biramo, proveravamo i dovodimo strane radnike u Srbiju. Vize, radne i boravišne dozvole rešavamo mi — vi samo dočekate tim.",
+    "subhead": "Biramo, proveravamo i dovodimo strane radnike u Srbiju. Vize, radne i boravišne dozvole rešavamo mi. Vi samo dočekate tim.",
     "ctaPrimary": "Zatražite radnike",
     "ctaSecondary": "Pogledajte kako radimo",
     "socialProof": {
@@ -103,7 +103,7 @@
     },
     "partners": {
       "label": "Mreža partnerskih agencija u 6 zemalja",
-      "_todo": "Profili radnika po zemljama — proveriti sa klijentom.",
+      "_todo": "Profili radnika po zemljama: proveriti sa klijentom.",
       "countries": {
         "nepal": {
           "name": "Nepal",
@@ -188,7 +188,7 @@
     "items": {
       "hospitality": {
         "title": "Hotelijerstvo i ugostiteljstvo",
-        "description": "Kuhinja, sala i sobe — osoblje koje drži standard vašeg objekta.",
+        "description": "Kuhinja, sala i sobe: osoblje koje drži standard vašeg objekta.",
         "positions": [
           "Kuvari",
           "Pomoćni kuvari",
@@ -242,7 +242,7 @@
       },
       "agriculture": {
         "title": "Poljoprivreda",
-        "description": "Ruke za polja, plastenike i farme — u sezoni i van nje.",
+        "description": "Ruke za polja, plastenike i farme, u sezoni i van nje.",
         "positions": [
           "Berači voća i povrća",
           "Radnici u plastenicima",
@@ -281,7 +281,7 @@
   "Process": {
     "eyebrow": "Kako radimo",
     "title": "Od zahteva do prvog radnog dana.",
-    "subtitle": "Šest jasnih koraka. Vi donosite odluke — mi vodimo ceo proces.",
+    "subtitle": "Šest jasnih koraka. Vi donosite odluke, a mi vodimo ceo proces.",
     "stepsLabel": "Koraci procesa",
     "stepOf": "Korak {current} od {total}",
     "steps": {
@@ -427,7 +427,7 @@
   "Network": {
     "eyebrow": "Naša mreža",
     "title": "Šest zemalja. Jedan partner u Srbiji.",
-    "subtitle": "Proverene partnerske agencije u Aziji, Africi i na Bliskom istoku — i tim u Beogradu koji vodi sve do kraja.",
+    "subtitle": "Proverene partnerske agencije u Aziji, Africi i na Bliskom istoku, i tim u Beogradu koji vodi sve do kraja.",
     "map": {
       "label": "Partnerska mreža",
       "count": "6 zemalja",
@@ -437,7 +437,7 @@
       "languagesLabel": "Jezici:",
       "request": "Zatražite radnike {from}"
     },
-    "_todo_countries": "TODO: profili (Hero.partners) i jezici — proveriti sa klijentom.",
+    "_todo_countries": "TODO: profili (Hero.partners) i jezici: proveriti sa klijentom.",
     "countries": {
       "nepal": {
         "name": "Nepal",
@@ -537,7 +537,7 @@
     "prev": "Prethodno iskustvo",
     "next": "Sledeće iskustvo",
     "logosLabel": "Poverenje nam ukazuju",
-    "_todo": "TODO: sva tri iskustva, fotografije i logotipi su PLACEHOLDER — klijent dostavlja prave.",
+    "_todo": "TODO: sva tri iskustva, fotografije i logotipi su PLACEHOLDER, klijent dostavlja prave.",
     "items": [
       {
         "quote": "Posle meseci bezuspešnog traženja kuvara, Superecruiter nam je za šest nedelja doveo ceo tim. Papirologiju nismo ni videli.",
@@ -593,7 +593,7 @@
     "title": "Pitanja koja nam poslodavci najčešće postave.",
     "contact": {
       "title": "Niste našli odgovor?",
-      "text": "Javite nam se — odgovaramo u roku od 24h.",
+      "text": "Javite nam se. Odgovaramo u roku od 24h.",
       "primary": "Pošaljite upit",
       "available": "Dostupni smo",
       "consultant": "Konsultant"
@@ -606,7 +606,7 @@
       },
       {
         "q": "Za koje industrije dovodite radnike?",
-        "a": "Za hotelijerstvo i ugostiteljstvo, logistiku i transport, građevinarstvo, poljoprivredu i proizvodnju. Ako vam treba pozicija van ovih oblasti, pošaljite upit — proverićemo šta možemo da ponudimo."
+        "a": "Za hotelijerstvo i ugostiteljstvo, logistiku i transport, građevinarstvo, poljoprivredu i proizvodnju. Ako vam treba pozicija van ovih oblasti, pošaljite upit i proverićemo šta možemo da ponudimo."
       },
       {
         "q": "Kako znam da je kandidat prava osoba za posao?",
@@ -630,7 +630,7 @@
       },
       {
         "q": "Iz kojih zemalja dolaze radnici?",
-        "a": "Iz Nepala, Indonezije, Uzbekistana, Kenije, UAE i Indije — preko proverenih partnerskih agencija."
+        "a": "Iz Nepala, Indonezije, Uzbekistana, Kenije, UAE i Indije, preko proverenih partnerskih agencija."
       },
       {
         "q": "Koliko košta dovođenje stranih radnika?",
@@ -640,7 +640,7 @@
   },
   "Contact": {
     "eyebrow": "Kontakt",
-    "title": "Recite nam koga tražite — mi ćemo ih dovesti.",
+    "title": "Recite nam koga tražite, a mi ćemo ih dovesti.",
     "subtitle": "Popunite upit za manje od minut. Odgovaramo u roku od 24h sa planom i ponudom.",
     "stepOf": "Korak {current} od {total}",
     "back": "Nazad",
@@ -706,7 +706,7 @@
       "season": "Planiramo za sezonu"
     },
     "timelineHints": {
-      "asap": "Proces traje 30–60 dana od izbora kandidata — javite se odmah da proverimo izvodljivost.",
+      "asap": "Proces traje 30–60 dana od izbora kandidata, pa se javite odmah da proverimo izvodljivost.",
       "other": "Odlično, imamo dovoljno vremena za pažljivu selekciju."
     },
     "fields": {
@@ -742,7 +742,7 @@
       "perks": {
         "reply": "Odgovor u roku od 24h",
         "guarantee": "Garancija zamene 90 dana",
-        "free": "Bez obaveze — ponuda je besplatna"
+        "free": "Besplatna ponuda, bez obaveze"
       },
       "mobileLabel": "Vaš upit",
       "mobileEmpty": "Još niste ništa izabrali",
@@ -760,25 +760,25 @@
       "again": "Pošaljite novi upit"
     },
     "failure": {
-      "title": "Ups — upit nije poslat.",
+      "title": "Ups, upit nije poslat.",
       "text": "Nešto nije u redu sa slanjem. Pokušajte ponovo ili nas pozovite direktno.",
       "rate": "Poslali ste više upita u kratkom roku. Pokušajte ponovo za nekoliko minuta ili nas pozovite.",
       "retry": "Pokušajte ponovo"
     },
     "email": {
-      "subject": "Novi upit: {company} — {industry}",
+      "subject": "Novi upit: {company} | {industry}",
       "heading": "Novi upit sa sajta",
       "service": "Usluga (sa sajta)",
       "message": "Poruka",
       "locale": "Jezik sajta",
-      "replySubject": "Primili smo vaš upit — Superecruiter",
+      "replySubject": "Primili smo vaš upit | Superecruiter",
       "replyGreeting": "Poštovani/a {name},",
       "replyBody": "hvala na upitu. Javićemo vam se u roku od 24h sa planom i ponudom.",
       "replySignature": "Tim Superecruiter"
     }
   },
   "Footer": {
-    "description": "Agencija za zapošljavanje stranih radnika. Selekcija, vize i dozvole — sve na jednom mestu.",
+    "description": "Agencija za zapošljavanje stranih radnika. Selekcija, vize i dozvole: sve na jednom mestu.",
     "social": "Društvene mreže",
     "columns": {
       "nav": "Navigacija",

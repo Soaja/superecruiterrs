@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/uslovi-k
   const t = await getTranslations({ locale, namespace: "Legal" });
   const loc = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
   return {
-    title: `${t("terms.title")} — Superecruiter`,
+    title: `${t("terms.title")} | Superecruiter`,
     alternates: alternatesFor(loc, "/uslovi-koriscenja"),
     // Placeholder content — keep out of the index until the real text exists.
     robots: { index: false, follow: true },

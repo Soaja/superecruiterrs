@@ -38,7 +38,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
           >
             {l}
             {/* Accessible name keeps the visible "SR"/"EN" (WCAG 2.5.3) */}
-            <span className="sr-only"> — {t(`languages.${l}`)}</span>
+            <span className="sr-only">, {t(`languages.${l}`)}</span>
           </Link>
         );
       })}
