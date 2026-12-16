@@ -1,10 +1,10 @@
 {
   "Metadata": {
     "title": "Superecruiter — Agencija za zapošljavanje stranih radnika u Srbiji",
-    "description": "Dovodimo proverene strane radnike za hotelijerstvo, logistiku i građevinarstvo. Vize i radne dozvole rešavamo mi. 30–60 dana, garancija 90 dana.",
+    "description": "Dovodimo proverene strane radnike za hotelijerstvo, logistiku, građevinarstvo, poljoprivredu i proizvodnju. Vize i dozvole rešavamo mi, za 30–60 dana.",
     "ogAlt": "Superecruiter — pouzdani radnici iz celog sveta",
     "ogHeadline": "Pouzdani radnici iz celog sveta.",
-    "ogTagline": "Hotelijerstvo · Logistika · Građevinarstvo",
+    "ogTagline": "Hotelijerstvo · Logistika · Građevinarstvo · Poljoprivreda · Proizvodnja",
     "ogBadge": "30–60 dana · Garancija 90 dana"
   },
   "Common": {
@@ -37,7 +37,7 @@
       "line1": "Pouzdani radnici",
       "line2": "za",
       "line3": "iz celog sveta.",
-      "srOnly": "Pouzdani radnici za vaš hotel, restoran, magacin, gradilište ili transport iz celog sveta."
+      "srOnly": "Pouzdani radnici za vaš hotel, restoran, magacin, gradilište, farmu, fabriku ili transport iz celog sveta."
     },
     "rotating": {
       "hotel": {
@@ -55,6 +55,14 @@
       "construction": {
         "pronoun": "vaše",
         "word": "gradilište"
+      },
+      "farm": {
+        "pronoun": "vašu",
+        "word": "farmu"
+      },
+      "factory": {
+        "pronoun": "vašu",
+        "word": "fabriku"
       },
       "transport": {
         "pronoun": "vaš",
@@ -173,7 +181,7 @@
   "Industries": {
     "eyebrow": "Industrije",
     "title": "Radnici za sektore kojima su najpotrebniji.",
-    "subtitle": "Specijalizovani smo za tri industrije u kojima Srbiji najviše nedostaje radne snage.",
+    "subtitle": "Specijalizovani smo za pet industrija u kojima Srbiji najviše nedostaje radne snage.",
     "askLink": "Ne vidite poziciju koju tražite? Pitajte nas",
     "listLabel": "Industrije",
     "positionsLabel": "Pozicije",
@@ -230,6 +238,42 @@
         "card": {
           "value": "Tim od 12 radnika",
           "label": "Spremni za dolazak"
+        }
+      },
+      "agriculture": {
+        "title": "Poljoprivreda",
+        "description": "Ruke za polja, plastenike i farme — u sezoni i van nje.",
+        "positions": [
+          "Berači voća i povrća",
+          "Radnici u plastenicima",
+          "Traktoristi",
+          "Radnici na farmi",
+          "Radnici na pakovanju",
+          "Sezonski radnici"
+        ],
+        "cta": "Zatražite radnike za poljoprivredu",
+        "photoAlt": "Mladi kukuruz u redovima na obrađenom polju",
+        "card": {
+          "value": "Sezonski i stalni radnici",
+          "badge": "Spremni za sezonu"
+        }
+      },
+      "manufacturing": {
+        "title": "Proizvodnja",
+        "description": "Operateri i radnici koji drže vaše linije u pogonu, u svakoj smeni.",
+        "positions": [
+          "Radnici na proizvodnoj liniji",
+          "Operateri na mašinama",
+          "CNC operateri",
+          "Varioci",
+          "Viljuškaristi",
+          "Radnici na pakovanju"
+        ],
+        "cta": "Zatražite radnike za proizvodnju",
+        "photoAlt": "Radnik seče metal brusilicom, varnice lete",
+        "card": {
+          "value": "Tim od 8 radnika",
+          "label": "Rad u smenama"
         }
       }
     }
@@ -439,7 +483,7 @@
         "label": "dana od izbora do dolaska"
       },
       "workers": {
-        "value": "XXX+",
+        "value": "2000+",
         "label": "dovedenih radnika"
       },
       "employers": {
@@ -447,7 +491,7 @@
         "label": "poslodavaca u Srbiji"
       },
       "retention": {
-        "value": "XX%",
+        "value": "90%+",
         "label": "kandidata ostaje duže od godinu dana"
       }
     },
@@ -561,6 +605,10 @@
         "a": "Od trenutka kada izaberete kandidata do njegovog dolaska u Srbiju obično prođe 30 do 60 dana."
       },
       {
+        "q": "Za koje industrije dovodite radnike?",
+        "a": "Za hotelijerstvo i ugostiteljstvo, logistiku i transport, građevinarstvo, poljoprivredu i proizvodnju. Ako vam treba pozicija van ovih oblasti, pošaljite upit — proverićemo šta možemo da ponudimo."
+      },
+      {
         "q": "Kako znam da je kandidat prava osoba za posao?",
         "a": "Partnerske agencije strogo prate vaše zahteve, a mi proveravamo CV, iskustvo i preporuke. Sa kandidatima razgovarate pre konačne odluke."
       },
@@ -578,7 +626,7 @@
       },
       {
         "q": "Šta poslodavac treba da obezbedi?",
-        "a": "Ugovor o radu u skladu sa zakonom, pristojan smeštaj i osnovne uslove za život (uključujući internet). Sve detalje dogovaramo na početku."
+        "a": "Smeštaj, internet, jedan obrok dnevno na poslu, ugovor o radu u skladu sa Zakonom o radu i obuku za posao. Sve detalje dogovaramo na početku."
       },
       {
         "q": "Iz kojih zemalja dolaze radnici?",
@@ -622,12 +670,16 @@
       "hospitality": "Hotelijerstvo i ugostiteljstvo",
       "logistics": "Logistika i transport",
       "construction": "Građevinarstvo",
+      "agriculture": "Poljoprivreda",
+      "manufacturing": "Proizvodnja",
       "other": "Nešto drugo"
     },
     "industryHints": {
       "hospitality": "Kuvari, konobari, sobarice…",
       "logistics": "Vozači, kuriri, mehaničari…",
       "construction": "Zidari, bravari, armirači…",
+      "agriculture": "Berači, traktoristi, rad u plastenicima…",
+      "manufacturing": "Operateri, varioci, viljuškaristi…",
       "other": "Opišite poziciju u sledećem koraku"
     },
     "positionsHint": "Možete izabrati više pozicija.",
@@ -742,10 +794,10 @@
       "faq": "FAQ",
       "contact": "Kontakt"
     },
-    "hours": "Pon–Pet 09–17h",
+    "hours": "Radno vreme: 09–21h",
     "copyright": "© {year} Superecruiter. Sva prava zadržana.",
-    "pib": "PIB: TODO",
-    "mb": "MB: TODO",
+    "pib": "PIB: 115027094",
+    "mb": "MB: 22106759",
     "license": "Licenca za posredovanje u zapošljavanju br. TODO",
     "legal": {
       "privacy": "Politika privatnosti",

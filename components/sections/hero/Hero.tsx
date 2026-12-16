@@ -13,7 +13,7 @@ import { HeroStage } from "./HeroStage";
 import { PartnerStrip } from "./PartnerStrip";
 import { RotatingWord, type RotatingItem } from "./RotatingWord";
 
-const ROTATING_KEYS = ["hotel", "restaurant", "warehouse", "construction", "transport"] as const;
+const ROTATING_KEYS = ["hotel", "restaurant", "warehouse", "construction", "farm", "factory", "transport"] as const;
 
 // Placeholder employer monograms for the social-proof row.
 // TODO: replace with real client logos/photos.

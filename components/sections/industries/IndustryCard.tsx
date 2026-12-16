@@ -1,8 +1,11 @@
 import { useTranslations } from "next-intl";
-import { BadgeCheck, Truck } from "lucide-react";
+import { BadgeCheck, Sprout, Truck } from "lucide-react";
 import { glass } from "@/components/ui/glass";
 import { cn } from "@/lib/cn";
 import type { IndustryKey } from "./data";
+
+/** Industries whose card is an icon + value + green badge. */
+const BADGE_ICONS = { logistics: Truck, agriculture: Sprout } as const;
 
 // Placeholder team monograms. TODO: replace with real worker photos.
 const TEAM = [
@@ -30,11 +33,12 @@ export function IndustryCard({ industry, className }: { industry: IndustryKey; c
     );
   }
 
-  if (industry === "logistics") {
+  if (industry === "logistics" || industry === "agriculture") {
+    const Icon = BADGE_ICONS[industry];
     return (
       <div className={cn(base, "flex items-center gap-3")}>
         <span className="grid size-9 shrink-0 place-items-center rounded-full bg-peach text-brand-deep sm:size-10">
-          <Truck aria-hidden className="size-[1.125rem]" />
+          <Icon aria-hidden className="size-[1.125rem]" />
         </span>
         <div>
           <p className="text-sm font-semibold whitespace-nowrap">{t("value")}</p>

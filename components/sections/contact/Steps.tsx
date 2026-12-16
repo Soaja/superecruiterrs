@@ -1,20 +1,22 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Check, Clock, ChefHat, HardHat, Minus, Plus, Sparkles, Truck, type LucideIcon } from "lucide-react";
+import { Check, Clock, Minus, Plus, Sparkles, type LucideIcon } from "lucide-react";
 import { Flag } from "@/components/ui/Flag";
 import { Link } from "@/i18n/navigation";
 import { COUNTRIES, TIMELINES, type Industry } from "@/lib/lead-schema";
 import { cn } from "@/lib/cn";
+import { INDUSTRIES as INDUSTRY_DATA } from "@/components/sections/industries/data";
 import { Choice, FieldError, TextField, inputBase } from "./fields";
 import type { FieldErrors, FormState } from "./form";
 
 export const INDUSTRY_ICONS: Record<Industry, LucideIcon> = {
-  hospitality: ChefHat,
-  logistics: Truck,
-  construction: HardHat,
+  ...(Object.fromEntries(INDUSTRY_DATA.map((i) => [i.key, i.icon])) as Record<Exclude<Industry, "other">, LucideIcon>),
   other: Sparkles,
 };
+
+/** Every industry card in the first step, "other" last. */
+const INDUSTRY_OPTIONS: Industry[] = [...INDUSTRY_DATA.map((i) => i.key), "other"];
 
 type StepProps = {
   data: FormState;
@@ -37,7 +39,6 @@ function Legend({ children }: { children: React.ReactNode }) {
 
 export function StepIndustry({ data, set, onPicked }: StepProps & { onPicked: () => void }) {
   const t = useTranslations("Contact");
-  const main: Industry[] = ["hospitality", "logistics", "construction"];
   const pick = (industry: Industry) => {
     // Changing industry clears positions that belonged to the previous one
     set({ industry, positions: industry === data.industry ? data.positions : [] });
@@ -47,7 +48,7 @@ export function StepIndustry({ data, set, onPicked }: StepProps & { onPicked: ()
     <fieldset>
       <Legend>{t("steps.industry.legend")}</Legend>
       <div className="grid gap-3 sm:grid-cols-3">
-        {main.map((key) => {
+        {INDUSTRY_OPTIONS.map((key) => {
           const Icon = INDUSTRY_ICONS[key];
           const on = data.industry === key;
           return (
@@ -83,23 +84,6 @@ export function StepIndustry({ data, set, onPicked }: StepProps & { onPicked: ()
           );
         })}
       </div>
-      <Choice
-        type="radio"
-        name="industry"
-        value="other"
-        checked={data.industry === "other"}
-        onChange={() => pick("other")}
-        className="mt-3 flex items-center gap-3 rounded-[20px] px-4 py-3 text-sm font-semibold sm:inline-flex sm:rounded-full sm:py-2.5"
-      >
-        <Sparkles aria-hidden className="size-4 shrink-0 text-brand" />
-        <span className="flex flex-col sm:flex-row sm:gap-1.5">
-          {t("industries.other")}
-          <span className="font-normal text-muted-dark">
-            <span className="hidden sm:inline">— </span>
-            {t("industryHints.other")}
-          </span>
-        </span>
-      </Choice>
     </fieldset>
   );
 }

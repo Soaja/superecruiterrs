@@ -25,7 +25,7 @@ import { DEFAULT_INDUSTRY, INDUSTRIES, type Industry } from "./data";
 import { IndustryCard } from "./IndustryCard";
 
 const AUTO_ROTATE = 6; // seconds, until the first user interaction
-const GROW = { active: 3, idle: 1 }; // flex-grow → ~60% / 20% / 20%
+const GROW = { active: 4, idle: 1 }; // flex-grow → active ~50%, the other four ~12.5% each
 const KEN_BURNS = 9; // seconds for the 1 → 1.06 photo zoom
 const DESKTOP = "(min-width: 1024px)";
 
@@ -312,14 +312,14 @@ export function Industries() {
                   aria-hidden
                   data-ind-collapsed
                   className={cn(
-                    "pointer-events-none absolute inset-0 z-20 flex flex-col items-start justify-end gap-6 p-6",
+                    "pointer-events-none absolute inset-0 z-20 flex flex-col items-start justify-end gap-5 p-5 xl:p-6",
                     initiallyActive && "invisible opacity-0",
                   )}
                 >
-                  <span className="font-display text-2xl font-semibold tracking-[-0.02em] whitespace-nowrap text-white [writing-mode:vertical-rl] rotate-180 xl:text-[1.75rem]">
+                  <span className="font-display text-xl font-semibold tracking-[-0.02em] whitespace-nowrap text-white [writing-mode:vertical-rl] rotate-180 xl:text-2xl">
                     {t(`items.${industry.key}.title`)}
                   </span>
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/60 bg-cream-soft/85 py-1.5 pr-3.5 pl-1.5 text-sm font-semibold text-ink shadow-soft backdrop-blur-md">
+                  <span className="inline-flex flex-col items-center gap-1 rounded-full border border-white/60 bg-cream-soft/85 px-1.5 pt-1.5 pb-2.5 text-sm font-semibold text-ink shadow-soft backdrop-blur-md">
                     <span className="grid size-7 place-items-center rounded-full bg-peach text-brand-deep">
                       <Icon className="size-4" />
                     </span>
@@ -336,7 +336,7 @@ export function Industries() {
                   <div data-ind-float className="pointer-events-auto absolute top-6 right-6">
                     <IndustryCard industry={industry.key} />
                   </div>
-                  <div className="pointer-events-auto absolute bottom-0 left-0 w-[clamp(24rem,42vw,36rem)] p-8 xl:p-10">
+                  <div className="pointer-events-auto absolute bottom-0 left-0 w-full max-w-[36rem] p-8 xl:p-10">
                     <IndustryContent industry={industry} index={i} onAnchorClick={onAnchorClick} />
                   </div>
                 </div>

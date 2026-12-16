@@ -1,6 +1,6 @@
-import { ChefHat, HardHat, Truck, type LucideIcon } from "lucide-react";
+import { ChefHat, Factory, HardHat, Tractor, Truck, type LucideIcon } from "lucide-react";
 
-export type IndustryKey = "hospitality" | "logistics" | "construction";
+export type IndustryKey = "hospitality" | "logistics" | "construction" | "agriculture" | "manufacturing";
 
 export type Industry = {
   key: IndustryKey;
@@ -37,6 +37,20 @@ export const INDUSTRIES: Industry[] = [
     icon: HardHat,
     photo: unsplash("photo-1589939705384-5185137a7f0f"),
     focus: "70% 45%",
+  },
+  {
+    key: "agriculture",
+    slug: "poljoprivreda",
+    icon: Tractor,
+    photo: unsplash("photo-1625246333195-78d9c38ad449"),
+    focus: "50% 60%",
+  },
+  {
+    key: "manufacturing",
+    slug: "proizvodnja",
+    icon: Factory,
+    photo: unsplash("photo-1504917595217-d4dc5ebe6122"),
+    focus: "40% 50%",
   },
 ];
 

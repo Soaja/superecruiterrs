@@ -51,7 +51,7 @@ export default async function OpengraphImage({ params }: { params: Promise<{ loc
           <div style={{ fontSize: 84, fontWeight: 700, lineHeight: 1.02, letterSpacing: -3, maxWidth: 900 }}>
             {t("ogHeadline")}
           </div>
-          <div style={{ display: "flex", marginTop: 28, fontSize: 32, fontWeight: 500, color: "#6B5E55" }}>{t("ogTagline")}</div>
+          <div style={{ display: "flex", marginTop: 28, maxWidth: 1000, fontSize: 28, fontWeight: 500, color: "#6B5E55" }}>{t("ogTagline")}</div>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <div

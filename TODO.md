@@ -12,10 +12,6 @@ update both. Keys are written as `Namespace.key.path`.
 |---|---|
 | Production domain (canonical URLs, sitemap, robots, OG image URLs) | `NEXT_PUBLIC_SITE_URL` env var — default in `lib/site.ts` → `SITE_URL` (`https://superecruiter.rs`) |
 | Resend API key + verified sending domain | `.env.local` / hosting env: `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` (must be on a domain verified in Resend), `CONTACT_TO_EMAIL` — template in `.env.example` |
-| Phone number — `+381 61 18086141` has an unusual number of digits for a Serbian mobile | `lib/site.ts` → `PHONE` |
-| WhatsApp/Viber number — brief gives `+381611808614` (one digit differs from the phone above) | `lib/site.ts` → `MESSAGING_NUMBER` |
-| PIB (tax ID) | `Footer.pib` |
-| MB (registration number) | `Footer.mb` |
 | Employment-agency licence number | `Footer.license` |
 | Privacy policy text (+ cookies section, anchor `#kolacici`) | `app/[locale]/politika-privatnosti/page.tsx` → replace `<LegalPlaceholder>` (`components/layout/LegalPlaceholder.tsx`). Page is `noindex` until then. |
 | Terms of use text | `app/[locale]/uslovi-koriscenja/page.tsx` → replace `<LegalPlaceholder>`. Page is `noindex` until then. |
@@ -29,9 +25,7 @@ update both. Keys are written as `Namespace.key.path`.
 | Favicon / app icon (currently an orange "S" placeholder) | `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.tsx` |
 | Logo URL in structured data | `app/[locale]/page.tsx` → `jsonLd.logo` |
 | Street address (structured data; currently only "Beograd") | `app/[locale]/page.tsx` → `jsonLd.address` |
-| Social profile URLs (LinkedIn, Instagram, Facebook) — footer + structured data `sameAs` | `lib/site.ts` → `SOCIAL` |
-| Working hours "Pon–Pet 09–17h" | `Footer.hours` |
-| Email `info@superecruiter.rs` (confirm) | `lib/site.ts` → `EMAIL` |
+| Social profile URLs (Instagram, Facebook; LinkedIn links to Vladan Teofilović's personal profile — swap for a company page if one is made) — footer + structured data `sameAs` | `lib/site.ts` → `SOCIAL` |
 
 ## Hero
 
@@ -49,9 +43,9 @@ update both. Keys are written as `Namespace.key.path`.
 
 | What | Where |
 |---|---|
-| Panel photos ×3 (Unsplash) | `components/sections/industries/data.ts` → `INDUSTRIES[].photo` |
+| Panel photos ×5 (Unsplash; agriculture and manufacturing added 2026-12-16) | `components/sections/industries/data.ts` → `INDUSTRIES[].photo` |
 | Position lists per industry (verify) | `Industries.items.<industry>.positions` |
-| Floating cards — "Najtraženije: Kuvari", "Tim od 12 radnika" (illustrative) | `Industries.items.<industry>.card.*` |
+| Floating cards — "Najtraženije: Kuvari", "Tim od 12 radnika", "Spremni za sezonu", "Tim od 8 radnika · Rad u smenama" (illustrative) | `Industries.items.<industry>.card.*` |
 | Team monograms on the construction card → real photos | `components/sections/industries/IndustryCard.tsx` → `TEAM` |
 
 ## Kako radimo
@@ -65,9 +59,7 @@ update both. Keys are written as `Namespace.key.path`.
 
 | What | Where |
 |---|---|
-| "XXX+ dovedenih radnika" | `Network.stats.workers.value` |
 | "XX+ poslodavaca u Srbiji" | `Network.stats.employers.value` |
-| "XX% kandidata ostaje duže od godinu dana" — or swap this stat if the client has no data | `Network.stats.retention.value` / `.label` |
 | Languages per country (placeholder) | `Network.countries.<country>.languages` |
 | Typical profiles per country (shared with the hero marquee) | `Hero.partners.countries.<country>.profiles` |
 | Stat-tile avatar monograms → real photos | `components/sections/network/Network.tsx` → `MINI_AVATARS` |
@@ -92,7 +84,6 @@ update both. Keys are written as `Namespace.key.path`.
 
 | What | Where |
 |---|---|
-| Answer 6 "Šta poslodavac treba da obezbedi?" — verify | `Faq.items[5].a` |
 | Consultant photo (monogram "SR") | `components/sections/faq/FaqContent.tsx` → `ContactCard` |
 
 ## Kontakt

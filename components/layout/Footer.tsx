@@ -9,6 +9,7 @@ import { Container } from "@/components/ui/Container";
 import { FacebookIcon, InstagramIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { gsap, useGSAP, EASE, MOTION_QUERIES, prefersReducedMotion } from "@/lib/animations";
 import { EMAIL, PHONE, SOCIAL } from "@/lib/site";
+import { INDUSTRIES } from "@/components/sections/industries/data";
 import { useAnchorScroll } from "@/lib/useAnchorScroll";
 import { useSectionHref } from "@/lib/useSectionHref";
 import { cn } from "@/lib/cn";
@@ -24,7 +25,7 @@ const NAV = [
   ["contact", "kontakt"],
 ] as const;
 
-const INDUSTRY_LINKS = ["hospitality", "logistics", "construction"] as const;
+const INDUSTRY_LINKS = INDUSTRIES.map((i) => i.key);
 const WORDMARK = "SUPERECRUITER";
 
 export function Footer() {
@@ -170,7 +171,6 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-2.5 text-cream/80">
                 <Clock aria-hidden className="size-4 text-brand" />
-                {/* TODO: verify working hours */}
                 {t("hours")}
               </li>
             </ul>
@@ -193,7 +193,7 @@ export function Footer() {
         <div className="mt-8 flex flex-col gap-5 border-t border-white/10 py-7 text-[0.8125rem] text-muted-dark lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-x-4 gap-y-1.5">
             <span>{t("copyright", { year: new Date().getFullYear() })}</span>
-            {/* TODO: PIB, MB and licence number */}
+            {/* TODO: licence number */}
             <span>{t("pib")}</span>
             <span>{t("mb")}</span>
             <span>{t("license")}</span>

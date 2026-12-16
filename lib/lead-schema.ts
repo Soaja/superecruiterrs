@@ -5,7 +5,14 @@ import { z } from "zod";
  * and the server action (authoritative validation). Error messages are
  * translation keys under Contact.errors.
  */
-export const INDUSTRIES = ["hospitality", "logistics", "construction", "other"] as const;
+export const INDUSTRIES = [
+  "hospitality",
+  "logistics",
+  "construction",
+  "agriculture",
+  "manufacturing",
+  "other",
+] as const;
 export const COUNTRIES = ["none", "nepal", "indonesia", "uzbekistan", "kenya", "uae", "india"] as const;
 export const TIMELINES = ["asap", "1-2", "3-6", "season"] as const;
 

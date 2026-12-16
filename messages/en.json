@@ -1,10 +1,10 @@
 {
   "Metadata": {
     "title": "Superecruiter — Foreign Workforce Recruitment Agency in Serbia",
-    "description": "We bring vetted foreign workers for hospitality, logistics and construction. We handle visas and work permits. 30–60 days, 90-day guarantee.",
+    "description": "We bring vetted foreign workers for hospitality, logistics, construction, agriculture and manufacturing. We handle visas and permits — in 30–60 days.",
     "ogAlt": "Superecruiter — reliable workers from around the world",
     "ogHeadline": "Reliable workers from around the world.",
-    "ogTagline": "Hospitality · Logistics · Construction",
+    "ogTagline": "Hospitality · Logistics · Construction · Agriculture · Manufacturing",
     "ogBadge": "30–60 days · 90-day guarantee"
   },
   "Common": {
@@ -37,7 +37,7 @@
       "line1": "Reliable workers",
       "line2": "for",
       "line3": "from around the world.",
-      "srOnly": "Reliable workers for your hotel, kitchen, logistics, worksite or fleet from around the world."
+      "srOnly": "Reliable workers for your hotel, kitchen, logistics, worksite, farm, factory or fleet from around the world."
     },
     "rotating": {
       "hotel": {
@@ -55,6 +55,14 @@
       "construction": {
         "pronoun": "your",
         "word": "worksite"
+      },
+      "farm": {
+        "pronoun": "your",
+        "word": "farm"
+      },
+      "factory": {
+        "pronoun": "your",
+        "word": "factory"
       },
       "transport": {
         "pronoun": "your",
@@ -173,7 +181,7 @@
   "Industries": {
     "eyebrow": "Industries",
     "title": "Workers for the sectors that need them most.",
-    "subtitle": "We specialise in the three industries facing Serbia's biggest labour shortages.",
+    "subtitle": "We specialise in the five industries facing Serbia's biggest labour shortages.",
     "askLink": "Don't see the position you need? Ask us",
     "listLabel": "Industries",
     "positionsLabel": "Positions",
@@ -230,6 +238,42 @@
         "card": {
           "value": "Team of 12 workers",
           "label": "Ready to travel"
+        }
+      },
+      "agriculture": {
+        "title": "Agriculture",
+        "description": "Hands for fields, greenhouses and farms — in season and beyond.",
+        "positions": [
+          "Fruit and vegetable pickers",
+          "Greenhouse workers",
+          "Tractor drivers",
+          "Farm workers",
+          "Packing workers",
+          "Seasonal workers"
+        ],
+        "cta": "Request agriculture workers",
+        "photoAlt": "Young corn growing in rows on a tilled field",
+        "card": {
+          "value": "Seasonal and permanent workers",
+          "badge": "Ready for the season"
+        }
+      },
+      "manufacturing": {
+        "title": "Manufacturing",
+        "description": "Operators and workers who keep your lines running, shift after shift.",
+        "positions": [
+          "Production line workers",
+          "Machine operators",
+          "CNC operators",
+          "Welders",
+          "Forklift operators",
+          "Packing workers"
+        ],
+        "cta": "Request manufacturing workers",
+        "photoAlt": "A worker cutting metal with an angle grinder, sparks flying",
+        "card": {
+          "value": "Team of 8 workers",
+          "label": "Shift work"
         }
       }
     }
@@ -439,7 +483,7 @@
         "label": "days from selection to arrival"
       },
       "workers": {
-        "value": "XXX+",
+        "value": "2000+",
         "label": "workers placed"
       },
       "employers": {
@@ -447,7 +491,7 @@
         "label": "employers in Serbia"
       },
       "retention": {
-        "value": "XX%",
+        "value": "90%+",
         "label": "of candidates stay longer than a year"
       }
     },
@@ -561,6 +605,10 @@
         "a": "From the moment you choose a candidate to their arrival in Serbia, it usually takes 30 to 60 days."
       },
       {
+        "q": "Which industries do you recruit for?",
+        "a": "Hospitality and food service, logistics and transport, construction, agriculture and manufacturing. If you need a position outside these areas, send an enquiry and we will check what we can offer."
+      },
+      {
         "q": "How do I know a candidate is right for the job?",
         "a": "Partner agencies follow your requirements closely, and we verify CVs, experience and references. You talk to candidates before the final decision."
       },
@@ -578,7 +626,7 @@
       },
       {
         "q": "What does the employer need to provide?",
-        "a": "An employment contract in line with the law, decent accommodation and basic living conditions (including internet). We agree on all the details at the start."
+        "a": "Accommodation, internet, one meal a day at work, an employment contract in line with the Serbian Labour Law, and on-the-job training. We agree on all the details at the start."
       },
       {
         "q": "Which countries do the workers come from?",
@@ -622,12 +670,16 @@
       "hospitality": "Hospitality & food service",
       "logistics": "Logistics & transport",
       "construction": "Construction",
+      "agriculture": "Agriculture",
+      "manufacturing": "Manufacturing",
       "other": "Something else"
     },
     "industryHints": {
       "hospitality": "Cooks, waiters, housekeepers…",
       "logistics": "Drivers, couriers, mechanics…",
       "construction": "Bricklayers, metalworkers, rebar fixers…",
+      "agriculture": "Pickers, tractor drivers, greenhouse work…",
+      "manufacturing": "Operators, welders, forklift drivers…",
       "other": "Describe the position in the next step"
     },
     "positionsHint": "You can pick several positions.",
@@ -742,10 +794,10 @@
       "faq": "FAQ",
       "contact": "Contact"
     },
-    "hours": "Mon–Fri 09–17h",
+    "hours": "Working hours: 09–21h",
     "copyright": "© {year} Superecruiter. All rights reserved.",
-    "pib": "Tax ID: TODO",
-    "mb": "Reg. no.: TODO",
+    "pib": "Tax ID: 115027094",
+    "mb": "Reg. no.: 22106759",
     "license": "Employment agency licence no. TODO",
     "legal": {
       "privacy": "Privacy policy",
